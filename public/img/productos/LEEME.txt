@@ -1,0 +1,10 @@
+Coloca aquí las fotos de los productos (JPG). Si un archivo no existe, la tienda muestra una ilustración de reemplazo.
+
+Nombres que usa el catálogo inicial (Backend/.../DataInitializer.java):
+  alfajor-chocolate.jpg   alfajor-maicena.jpg   manjar.jpg        cuchufli.jpg
+  calzones-rotos.jpg      chilenito.jpg         turron.jpg        bolitas-nuez.jpg
+  membrillo.jpg           bombones.jpg          tableta-chocolate.jpg
+  barquillos.jpg          caramelos.jpg         caja-regalo.jpg
+
+Fuentes sugeridas de uso libre: Unsplash, Pexels, Pixabay, Wikimedia Commons.
+Cita la fuente en la nota de cada figura de tus documentos.

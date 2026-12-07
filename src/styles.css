@@ -1,0 +1,128 @@
+/* Azucarloco: tema dulcero sobre Bootstrap 5 */
+:root {
+  --az-fondo: #fff8f1;
+  --az-crema: #ffefdc;
+  --az-frutilla: #d6336c;
+  --az-frutilla-oscuro: #b02357;
+  --az-chocolate: #4a2c2a;
+  --az-caramelo: #e8a33d;
+  --az-menta: #2fa88a;
+  --az-borde: #f1d9c2;
+  --bs-body-font-family: 'Nunito', system-ui, sans-serif;
+  --bs-body-bg: var(--az-fondo);
+  --bs-body-color: var(--az-chocolate);
+  --bs-link-color: var(--az-frutilla);
+  --bs-link-hover-color: var(--az-frutilla-oscuro);
+}
+
+body { background: var(--az-fondo); color: var(--az-chocolate); }
+h1, h2, h3, h4, h5, .az-titulo { font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 600; letter-spacing: 0.2px; }
+a { text-underline-offset: 3px; }
+
+/* Botones */
+.btn-az { background: var(--az-frutilla); border-color: var(--az-frutilla); color: #fff; font-weight: 700; border-radius: 999px; padding: 0.55rem 1.4rem; }
+.btn-az:hover, .btn-az:focus { background: var(--az-frutilla-oscuro); border-color: var(--az-frutilla-oscuro); color: #fff; }
+.btn-az:disabled { background: #e7a3bd; border-color: #e7a3bd; color: #fff; }
+.btn-az-outline { background: transparent; border: 2px solid var(--az-frutilla); color: var(--az-frutilla); font-weight: 700; border-radius: 999px; padding: 0.45rem 1.3rem; }
+.btn-az-outline:hover { background: var(--az-frutilla); color: #fff; }
+.btn-caramelo { background: var(--az-caramelo); border-color: var(--az-caramelo); color: var(--az-chocolate); font-weight: 700; border-radius: 999px; }
+.btn-caramelo:hover { background: #d4912a; border-color: #d4912a; color: var(--az-chocolate); }
+.form-control:focus, .form-select:focus { border-color: var(--az-frutilla); box-shadow: 0 0 0 0.2rem rgba(214, 51, 108, 0.18); }
+
+/* Menú */
+.az-navbar { background: #fff; border-bottom: 3px solid var(--az-frutilla); position: sticky; top: 0; z-index: 1030; }
+.az-marca { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.7rem; color: var(--az-frutilla); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; }
+.az-marca:hover { color: var(--az-frutilla-oscuro); }
+.az-marca span.az-marca-loco { color: var(--az-caramelo); }
+.az-nav-link { color: var(--az-chocolate); font-weight: 700; text-decoration: none; padding: 0.45rem 0.8rem; border-radius: 999px; }
+.az-nav-link:hover { background: var(--az-crema); color: var(--az-frutilla); }
+.az-nav-link.active { background: var(--az-frutilla); color: #fff; }
+.az-carrito-badge { background: var(--az-caramelo); color: var(--az-chocolate); border-radius: 999px; font-size: 0.75rem; font-weight: 800; padding: 0.1rem 0.5rem; margin-left: 0.25rem; }
+.az-menu-usuario { position: absolute; right: 0; top: calc(100% + 6px); min-width: 220px; background: #fff; border: 1px solid var(--az-borde); border-radius: 14px; box-shadow: 0 10px 30px rgba(74, 44, 42, 0.15); z-index: 1040; padding: 0.4rem; }
+.az-menu-usuario a, .az-menu-usuario button { display: block; width: 100%; text-align: left; padding: 0.5rem 0.8rem; border: 0; background: none; color: var(--az-chocolate); border-radius: 8px; text-decoration: none; font-weight: 600; }
+.az-menu-usuario a:hover, .az-menu-usuario button:hover { background: var(--az-crema); }
+
+/* Secciones */
+.az-seccion-titulo { text-align: center; margin-bottom: 1.8rem; }
+.az-seccion-titulo h2 { color: var(--az-frutilla); position: relative; display: inline-block; }
+.az-seccion-titulo h2::after { content: ''; display: block; height: 5px; width: 60%; margin: 6px auto 0; border-radius: 6px; background: repeating-linear-gradient(90deg, var(--az-frutilla) 0 14px, var(--az-caramelo) 14px 28px); }
+.az-pagina { min-height: 60vh; }
+
+/* Carrusel */
+.az-carrusel { position: relative; overflow: hidden; border-radius: 0 0 36px 36px; }
+.az-slide { min-height: 380px; display: flex; align-items: center; color: #fff; background-size: cover; background-position: center; position: relative; }
+.az-slide::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(74, 44, 42, 0.72), rgba(74, 44, 42, 0.1)); }
+.az-slide > .container { position: relative; z-index: 1; }
+.az-slide h1 { font-size: clamp(2rem, 5vw, 3.4rem); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+.az-slide-1 { background-image: linear-gradient(135deg, #d6336c, #f0883e); }
+.az-slide-2 { background-image: linear-gradient(135deg, #7b3f2a, #e8a33d); }
+.az-slide-3 { background-image: linear-gradient(135deg, #2fa88a, #1d6f8a); }
+.az-carrusel-ctrl { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; border: 0; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); color: var(--az-chocolate); font-size: 1.4rem; font-weight: 800; }
+.az-carrusel-ctrl.prev { left: 14px; }
+.az-carrusel-ctrl.next { right: 14px; }
+.az-puntos { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; z-index: 2; }
+.az-punto { width: 12px; height: 12px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.55); }
+.az-punto.activo { background: #fff; transform: scale(1.25); }
+
+/* Tarjetas de producto */
+.az-card { background: #fff; border: 1px solid var(--az-borde); border-radius: 20px; overflow: hidden; height: 100%; display: flex; flex-direction: column; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.az-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(74, 44, 42, 0.14); }
+.az-card-img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; background: var(--az-crema); }
+.az-card-cuerpo { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+.az-card-cuerpo h3 { font-size: 1.1rem; margin: 0; }
+.az-card-cuerpo h3 a { color: var(--az-chocolate); text-decoration: none; }
+.az-card-cuerpo h3 a:hover { color: var(--az-frutilla); }
+.az-categoria-etiqueta { font-size: 0.78rem; font-weight: 700; color: var(--az-menta); text-transform: uppercase; letter-spacing: 0.5px; }
+.az-precio { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; font-weight: 600; color: var(--az-frutilla); }
+.az-precio-antes { text-decoration: line-through; color: #9b8a85; font-size: 0.95rem; margin-left: 0.4rem; }
+.az-etiqueta-oferta { position: absolute; top: 12px; left: 12px; background: var(--az-caramelo); color: var(--az-chocolate); font-weight: 800; font-size: 0.78rem; padding: 0.25rem 0.7rem; border-radius: 999px; z-index: 1; }
+.az-card-wrap { position: relative; height: 100%; }
+.az-tile-categoria { background: #fff; border: 2px dashed var(--az-borde); border-radius: 20px; padding: 1.4rem 1rem; text-align: center; text-decoration: none; color: var(--az-chocolate); display: block; height: 100%; transition: all 0.15s; }
+.az-tile-categoria:hover { border-color: var(--az-frutilla); background: var(--az-crema); color: var(--az-frutilla); }
+.az-tile-categoria .emoji { font-size: 2.2rem; display: block; }
+
+/* Carrito / checkout */
+.az-panel { background: #fff; border: 1px solid var(--az-borde); border-radius: 20px; padding: 1.4rem; }
+.az-miniatura { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: var(--az-crema); }
+.az-total { font-family: 'Fredoka', sans-serif; font-size: 1.6rem; color: var(--az-frutilla); }
+.az-cantidad { width: 76px; }
+
+/* Texto de ayuda con el estilo del sitio */
+.az-aviso { background: var(--az-crema); border-left: 5px solid var(--az-caramelo); padding: 0.9rem 1.1rem; border-radius: 10px; }
+
+/* Footer */
+.az-footer { background: var(--az-chocolate); color: #f6e7d6; margin-top: 4rem; padding-top: 2.5rem; }
+.az-footer a { color: #ffd7a1; text-decoration: none; }
+.az-footer a:hover { color: #fff; text-decoration: underline; }
+.az-footer h5 { color: #fff; font-size: 1.05rem; }
+.az-footer-base { border-top: 1px solid rgba(255, 255, 255, 0.15); margin-top: 1.5rem; padding: 1rem 0; font-size: 0.88rem; }
+
+/* Blog */
+.az-blog-card .az-blog-banner { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; background: linear-gradient(135deg, #ffd6e5, #ffe9b8); }
+
+/* Panel de administración */
+.az-admin { display: flex; min-height: calc(100vh - 70px); }
+.az-lateral { width: 250px; background: var(--az-chocolate); color: #f6e7d6; padding: 1.2rem 0.9rem; flex-shrink: 0; }
+.az-lateral h6 { color: #ffd7a1; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; margin: 0.4rem 0.6rem 0.8rem; }
+.az-lateral a { display: block; color: #f6e7d6; text-decoration: none; padding: 0.55rem 0.8rem; border-radius: 10px; font-weight: 700; margin-bottom: 0.15rem; }
+.az-lateral a:hover { background: rgba(255, 255, 255, 0.1); }
+.az-lateral a.active { background: var(--az-frutilla); color: #fff; }
+.az-contenido { flex: 1; padding: 1.8rem; min-width: 0; }
+.az-stat { background: #fff; border: 1px solid var(--az-borde); border-radius: 18px; padding: 1.2rem; height: 100%; }
+.az-stat .valor { font-family: 'Fredoka', sans-serif; font-size: 2rem; color: var(--az-frutilla); line-height: 1.1; }
+.az-barra { background: var(--az-crema); border-radius: 999px; height: 14px; overflow: hidden; }
+.az-barra > div { height: 100%; background: linear-gradient(90deg, var(--az-frutilla), var(--az-caramelo)); border-radius: 999px; }
+.table > :not(caption) > * > * { vertical-align: middle; }
+
+@media (max-width: 820px) {
+  .az-admin { flex-direction: column; }
+  .az-lateral { width: 100%; display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.8rem; }
+  .az-lateral h6 { width: 100%; margin: 0 0 0.2rem; }
+  .az-lateral a { margin: 0; }
+  .az-contenido { padding: 1rem; }
+}
+
+@media print {
+  .az-navbar, .az-footer, .no-imprimir { display: none !important; }
+  body { background: #fff; }
+}
