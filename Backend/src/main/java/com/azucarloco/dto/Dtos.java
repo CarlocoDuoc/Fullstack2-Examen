@@ -23,11 +23,11 @@ public final class Dtos {
     private Dtos() {
     }
 
-    public static final String CORREO_REGEX = "^[A-Za-z0-9._%+-]+@(duoc\\.cl|profesor\\.duoc\\.cl|gmail\\.com)$";
+    public static final String CORREO_REGEX = "^[A-Za-z0-9._%+-]+@(duocuc\\.cl|gmail\\.com)$";
     /** Para iniciar sesión también se aceptan los alias de las cuentas de prueba: admin, vendedor y cliente. */
-    public static final String LOGIN_REGEX = "^(admin|vendedor|cliente|[A-Za-z0-9._%+-]+@(duoc\\.cl|profesor\\.duoc\\.cl|gmail\\.com))$";
-    public static final String LOGIN_MSG = "Escribe admin, vendedor, cliente o un correo @duoc.cl, @profesor.duoc.cl o @gmail.com";
-    public static final String CORREO_MSG = "Solo se permiten correos @duoc.cl, @profesor.duoc.cl o @gmail.com";
+    public static final String LOGIN_REGEX = "^(admin|vendedor|cliente|admin@duoc\\.cl|[A-Za-z0-9._%+-]+@(duocuc\\.cl|gmail\\.com))$";
+    public static final String LOGIN_MSG = "Escribe admin, vendedor, cliente, admin@duoc.cl o un correo @duocuc.cl o @gmail.com";
+    public static final String CORREO_MSG = "Solo se permiten correos @duocuc.cl o @gmail.com";
     public static final String RUN_REGEX = "^\\d{6,8}[0-9kK]$";
     public static final String RUN_MSG = "El RUN debe tener entre 7 y 9 caracteres, sin puntos ni guion (ej. 19011022K)";
 

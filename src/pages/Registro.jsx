@@ -51,7 +51,7 @@ export default function Registro() {
             <div className="col-md-6">{campo('nombre', 'Nombre', { maxLength: 60 })}</div>
             <div className="col-md-6">{campo('apellidos', 'Apellidos', { maxLength: 110 })}</div>
           </div>
-          {campo('correo', 'Correo', { tipo: 'email', maxLength: 110, ayuda: 'Solo @duoc.cl, @profesor.duoc.cl o @gmail.com' })}
+          {campo('correo', 'Correo', { tipo: 'email', maxLength: 110, ayuda: 'Solo @duocuc.cl o @gmail.com' })}
           <div className="row">
             <div className="col-md-6">{campo('password', 'Contraseña', { tipo: 'password', maxLength: 12, ayuda: 'Entre 4 y 10 caracteres', autoComplete: 'new-password' })}</div>
             <div className="col-md-6">{campo('confirmar', 'Confirmar contraseña', { tipo: 'password', maxLength: 12, autoComplete: 'new-password' })}</div>

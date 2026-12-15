@@ -13,13 +13,14 @@ import {
 describe('Validaciones de formularios', () => {
   describe('validarCorreo', () => {
     it('acepta los dominios permitidos', () => {
-      expect(validarCorreo('ana@duoc.cl')).toBe('');
-      expect(validarCorreo('profe@profesor.duoc.cl')).toBe('');
+      expect(validarCorreo('ana@duocuc.cl')).toBe('');
       expect(validarCorreo('ana@gmail.com')).toBe('');
     });
 
     it('rechaza otros dominios', () => {
       expect(validarCorreo('ana@hotmail.com')).toContain('Solo se permiten');
+      expect(validarCorreo('ana@duoc.cl')).toContain('Solo se permiten');
+      expect(validarCorreo('profe@profesor.duoc.cl')).toContain('Solo se permiten');
       expect(validarCorreo('ana@duoc.com')).not.toBe('');
     });
 
@@ -29,7 +30,7 @@ describe('Validaciones de formularios', () => {
     });
 
     it('rechaza correos de más de 100 caracteres', () => {
-      const largo = 'a'.repeat(95) + '@duoc.cl';
+      const largo = 'a'.repeat(95) + '@duocuc.cl';
       expect(validarCorreo(largo)).toBe('Máximo 100 caracteres');
     });
   });
@@ -80,6 +81,7 @@ describe('Validaciones de formularios', () => {
 
     it('no devuelve errores con datos válidos', () => {
       expect(validarLogin({ correo: 'admin@duoc.cl', password: '1234' })).toEqual({});
+      expect(validarLogin({ correo: 'ana@duocuc.cl', password: '1234' })).toEqual({});
     });
 
     it('acepta los alias de las cuentas de prueba con contraseña 1234', () => {

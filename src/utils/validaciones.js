@@ -1,8 +1,9 @@
 // Validaciones del formulario. Cada función devuelve un texto de error o '' si el dato es válido.
 // Las mismas reglas están implementadas en el backend (Dtos.java), así la API nunca confía solo en el frontend.
 
-export const DOMINIOS_PERMITIDOS = ['duoc.cl', 'profesor.duoc.cl', 'gmail.com'];
-const REGEX_CORREO = /^[A-Za-z0-9._%+-]+@(duoc\.cl|profesor\.duoc\.cl|gmail\.com)$/;
+export const DOMINIOS_PERMITIDOS = ['duocuc.cl', 'gmail.com'];
+const REGEX_CORREO = /^[A-Za-z0-9._%+-]+@(duocuc\.cl|gmail\.com)$/;
+const CORREO_ADMIN_DEMO = 'admin@duoc.cl';
 
 const vacio = (v) => v === undefined || v === null || String(v).trim() === '';
 
@@ -14,12 +15,12 @@ export function validarLargoMaximo(valor, max) {
   return !vacio(valor) && String(valor).length > max ? `Máximo ${max} caracteres` : '';
 }
 
-/** Correo obligatorio, máx. 100 caracteres y solo @duoc.cl, @profesor.duoc.cl o @gmail.com. */
+/** Correo obligatorio, máx. 100 caracteres y solo @duocuc.cl o @gmail.com. */
 export function validarCorreo(correo, { obligatorio = true } = {}) {
   if (vacio(correo)) return obligatorio ? 'El correo es obligatorio' : '';
   if (String(correo).length > 100) return 'Máximo 100 caracteres';
   if (!REGEX_CORREO.test(String(correo).trim())) {
-    return 'Solo se permiten correos @duoc.cl, @profesor.duoc.cl o @gmail.com';
+    return 'Solo se permiten correos @duocuc.cl o @gmail.com';
   }
   return '';
 }
@@ -75,7 +76,8 @@ export const ALIAS_LOGIN = ['admin', 'vendedor', 'cliente'];
 
 export function validarUsuarioLogin(valor) {
   if (vacio(valor)) return 'El usuario o correo es obligatorio';
-  if (ALIAS_LOGIN.includes(String(valor).trim().toLowerCase())) return '';
+  const usuario = String(valor).trim().toLowerCase();
+  if (ALIAS_LOGIN.includes(usuario) || usuario === CORREO_ADMIN_DEMO) return '';
   return validarCorreo(valor);
 }
 

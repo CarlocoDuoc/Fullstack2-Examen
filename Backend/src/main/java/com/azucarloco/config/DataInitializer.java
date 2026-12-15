@@ -40,11 +40,26 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (usuarios.count() == 0) {
-            crearUsuario("11111111" + "1", "Camila", "Rojas Soto", "admin@duoc.cl", "1234",
-                    Rol.ADMINISTRADOR, "Región Metropolitana de Santiago", "Santiago", "Av. Libertador Bernardo O'Higgins 1000");
+        // La cuenta ADMIN se actualiza también cuando la base de datos ya tenía datos.
+        Usuario admin = usuarios.findByCorreo("admin@duoc.cl").orElseGet(Usuario::new);
+        admin.setRun("21306021K");
+        admin.setNombre("Carlos");
+        admin.setApellidos("Rivas Ramírez");
+        admin.setCorreo("admin@duoc.cl");
+        admin.setPassword(encoder.encode("1234"));
+        admin.setFechaNacimiento(LocalDate.of(2003, 5, 29));
+        admin.setRol(Rol.ADMINISTRADOR);
+        if (admin.getRegion() == null) admin.setRegion("Región Metropolitana de Santiago");
+        if (admin.getComuna() == null) admin.setComuna("Santiago");
+        if (admin.getDireccion() == null) admin.setDireccion("Av. Libertador Bernardo O'Higgins 1000");
+        usuarios.save(admin);
+
+        // Se mantienen las cuentas de presentación vendedor y cliente.
+        if (usuarios.findByCorreo("vendedor@duoc.cl").isEmpty()) {
             crearUsuario("123456785", "Matías", "Pérez Díaz", "vendedor@duoc.cl", "1234",
                     Rol.VENDEDOR, "Valparaíso", "Viña del Mar", "Calle Valparaíso 450");
+        }
+        if (usuarios.findByCorreo("cliente@gmail.com").isEmpty()) {
             crearUsuario("187654327", "Valentina", "Muñoz Vera", "cliente@gmail.com", "1234",
                     Rol.CLIENTE, "Biobío", "Concepción", "Calle Barros Arana 800");
         }

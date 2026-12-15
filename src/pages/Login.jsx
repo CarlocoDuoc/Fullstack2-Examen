@@ -39,7 +39,7 @@ export default function Login() {
         <form onSubmit={enviar} noValidate>
           <FormField etiqueta="Usuario o correo" nombre="correo" tipo="text" valor={valores.correo} onChange={cambiar} onBlur={tocar}
             error={errorDe('correo')} valido={validoCampo('correo')} maxLength={110} autoComplete="username"
-            ayuda="Tu correo @duoc.cl, @profesor.duoc.cl o @gmail.com (o admin, vendedor, cliente en las cuentas de prueba)" />
+            ayuda="Tu correo @duocuc.cl o @gmail.com (o admin@duoc.cl, admin, vendedor o cliente en las cuentas de prueba)" />
           <FormField etiqueta="Contraseña" nombre="password" tipo="password" valor={valores.password} onChange={cambiar} onBlur={tocar}
             error={errorDe('password')} valido={validoCampo('password')} maxLength={12} autoComplete="current-password"
             ayuda="Entre 4 y 10 caracteres" />
